@@ -277,14 +277,23 @@ body::after {
 
 /* Little box that pops up above the button with the two resume versions */
 .resume-options {
+	--line: calc(1.5 * var(--u)); /* outline width */
+	--tip: calc(8 * var(--u)); /* pointer height (= half its width) */
+
 	position: absolute;
 	bottom: calc(100% + 14 * var(--u));
 	left: 50%;
-	display: flex;
+	/* Equal halves, so the divider lands on the pointer's tip. Needs an
+	   explicit max-content width: squeezed by the narrow button, the box would
+	   otherwise shrink to min-content, where 1fr columns come out unequal. */
+	width: max-content;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
 	background: #fff;
-	border: calc(1.5 * var(--u)) solid var(--ink);
+	border: var(--line) solid var(--ink);
 	border-radius: calc(4 * var(--u));
-	box-shadow: 0 calc(4 * var(--u)) calc(14 * var(--u)) rgba(0, 0, 0, 0.12);
+	/* drop-shadow (not box-shadow) so the pointer gets a shadow too */
+	filter: drop-shadow(0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.1));
 	font-size: calc(14 * var(--u));
 	white-space: nowrap;
 
@@ -301,30 +310,50 @@ body::after {
 	transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
-/* Pointer toward the button */
+/*
+ * Pointer, stacked bottom to top: each option's fill half (z 1), the divider
+ * (z 2), then the black V stroke (z 3), so the divider runs under the stroke.
+ */
+
+/* Divider, from the top of the box down under the pointer's stroke */
+.resume-options::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: calc(-1 * (var(--tip) - var(--line)));
+	left: 50%;
+	width: calc(1 * var(--u));
+	transform: translateX(-50%);
+	background: #bfbfbf; /* opaque, to hide the seam where the fill halves meet */
+	z-index: 2;
+}
+
+/* Black V stroke, one piece so there's no seam at the tip */
 .resume-options::after {
+	--d: calc(var(--line) * 1.4142); /* stroke width measured horizontally */
 	content: "";
 	position: absolute;
 	top: 100%;
 	left: 50%;
-	width: calc(10 * var(--u));
-	height: calc(10 * var(--u));
-	background: #fff;
-	border-right: inherit;
-	border-bottom: inherit;
-	transform: translate(-50%, -50%) rotate(45deg);
-	margin-top: calc(0.75 * var(--u));
+	width: calc(2 * var(--tip));
+	height: var(--tip);
+	transform: translateX(-50%);
+	background: var(--ink);
+	clip-path: polygon(
+		0 0, var(--d) 0,
+		50% calc(100% - var(--d)),
+		calc(100% - var(--d)) 0, 100% 0,
+		50% 100%
+	);
+	z-index: 3;
 }
 
 .resume-options a {
-	padding: calc(8 * var(--u)) calc(16 * var(--u));
-	text-decoration: none;
 	position: relative;
-	z-index: 1;
-}
-
-.resume-options a + a {
-	border-left: calc(1 * var(--u)) solid rgba(0, 0, 0, 0.25);
+	padding: calc(8 * var(--u)) calc(16 * var(--u));
+	background: #fff;
+	text-align: center;
+	text-decoration: none;
 }
 
 .resume-options a:first-child {
@@ -333,6 +362,28 @@ body::after {
 
 .resume-options a:last-child {
 	border-radius: 0 calc(3 * var(--u)) calc(3 * var(--u)) 0;
+}
+
+/* Fill halves: take the option's background (so hover shading runs into the
+   tip) and cover the box's bottom border to open the gap for the pointer */
+.resume-options a::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	width: var(--tip);
+	height: var(--tip);
+	background: inherit;
+	z-index: 1;
+}
+
+.resume-options a:first-child::after {
+	right: 0;
+	clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.resume-options a:last-child::after {
+	left: 0;
+	clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
 .resume-options a:hover,
