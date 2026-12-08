@@ -139,6 +139,11 @@ body::after {
 	height: calc(22 * var(--u));
 }
 
+.ticker .phone {
+	width: calc(20 * var(--u));
+	height: calc(20 * var(--u));
+}
+
 .ticker .search {
 	width: calc(19 * var(--u));
 	height: calc(19 * var(--u));
