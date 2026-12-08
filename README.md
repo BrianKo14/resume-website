@@ -1,5 +1,7 @@
-
 ### This is my portfolio website
 
-I'm still working on the landing page—here's the [Figma project for its design](https://www.figma.com/design/oFFPpzf9ebyVgsi3SW8t3A/Resume-Website?node-id=0-1&t=POdGjlho7xkjRIsr-1) (it's really cool).
-The sites for each individual project (`projects/`) are almost done but for a few details. At the moment I've got them linked up to [my resumé](https://brianko14.github.io/resume-website/resume.pdf), so give that a look if you still haven't.
+A single landing page (`index.html` + `style/index.css`) styled after my resume: same paper texture, title, and fonts (Libre Baskerville, Poppins). It links to [my resume](https://brianko14.github.io/resume-website/resume.pdf) and [the plain-text version](https://brianko14.github.io/resume-website/resume_textual.pdf).
+
+Landing page assets live in `media/home/` (title, brush line, and paper exported from the resume PSD).
+
+The pages for each individual project (`projects/`) are almost done but for a few details. A "scroll down to see my projects" section on the landing page is planned but not built yet.

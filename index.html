@@ -4,31 +4,82 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Brian Kovo</title>
+	<meta name="description" content="Brian Kovo — technical generalist. Resume and contact information.">
+
+	<!-- Fonts (resume: Libre Baskerville + Poppins; Figma ticker: Inter) -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Libre+Baskerville:ital,wght@0,400;1,400&family=Poppins:wght@400&display=swap" rel="stylesheet">
 
 	<!-- Style -->
 	<link rel="stylesheet" href="style/index.css">
-
-	<!-- Fonts -->
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+	<script src="script.js" defer></script>
 </head>
 
 <body>
-	<!-- Background -->
-	<div id="background">
-		<span id="border"></span>	
-		<img id="background-image" src="media/Indieground_FoldedPaper_Textures_04 Kopie.jpg" alt=""/>	
-		<img id="blur-right" src="media/blur-right.png" alt=""/>
-		<img id="blur-left" src="media/blur-left.png" alt=""/>
-		<img id="blur-bottom" src="media/blur-bottom-2.png" alt=""/>
-	</div>
+	<div class="landing">
 
-	<!-- Header -->
-	<div id="header">
-		<img id="title" src="media/title.png" alt=""/>
-		<h1 id="subtitle">Programmer*</h1>
-		<!-- <img id="line" src="media/line.png" alt=""/> -->
+		<!-- News ticker (desktop only, as in the Figma) -->
+		<div class="ticker" aria-label="Talk to me! The future is in AI. Work with me.">
+			<div class="ticker-track" aria-hidden="true">
+				<!-- script.js repeats this group so the loop is always seamless -->
+				<div class="ticker-group">
+					<a class="hashtag" href="https://calendly.com/briankovo/30min" target="_blank" rel="noopener" tabindex="-1">Talk to me!</a>
+					<svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+					<span>The future is in AI</span>
+					<svg class="search" viewBox="0 0 50 50"><path d="M21 3C11.6 3 4 10.6 4 20s7.6 17 17 17c3.36 0 6.46-.98 9.1-2.66l12.28 12.28 4.25-4.25L34.5 30.28C36.68 27.42 38 23.88 38 20 38 10.6 30.4 3 21 3zm0 4c7.2 0 13 5.8 13 13s-5.8 13-13 13S8 27.2 8 20 13.8 7 21 7z"/></svg>
+					<span>Work with me</span>
+					<svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+				</div>
+			</div>
+		</div>
+
+		<!-- Title + links -->
+		<main class="hero">
+			<header class="header">
+				<h1 class="title">
+					<img src="media/home/title.png" width="978" height="154" alt="Brian Kovo">
+				</h1>
+				<p class="tagline">
+					<span>Technical generalist*</span>
+					<img class="brush" src="media/home/line.png" alt="">
+				</p>
+			</header>
+
+			<nav class="links">
+				<a href="resume.pdf" target="_blank" rel="noopener">
+					<span>View my resume</span>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+				</a>
+				<a href="resume_textual.pdf" target="_blank" rel="noopener">
+					<span>View my boring resume</span>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+				</a>
+			</nav>
+		</main>
+
+		<!-- Contact information -->
+		<ul class="contact">
+			<li>
+				<img class="icon-phone" src="media/home/phone.png" alt="Phone">
+				<a href="tel:+4915111207597">+49 151 11207597</a>
+			</li>
+			<li>
+				<img class="icon-mail" src="media/home/mail.png" alt="Email">
+				<a href="mailto:briankovo@gmail.com">briankovo@gmail.com</a>
+			</li>
+			<li>
+				<img class="icon-location" src="media/home/location.png" alt="Location">
+				<span>Germany</span>
+			</li>
+			<li>
+				<img class="icon-linkedin" src="media/home/linkedin.png" alt="LinkedIn">
+				<a href="https://www.linkedin.com/in/brian-kovo" target="_blank" rel="noopener">linkedin.com/in/brian-kovo</a>
+			</li>
+		</ul>
+
+		<p class="footnote">*Technical first, talent for many things</p>
+
 	</div>
 </body>
 </html>

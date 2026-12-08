@@ -1,122 +1,391 @@
-html {
-	background-color: #f9f6ee;
+/*
+ * Layout follows the Figma file ("Front page"): the Desktop frame is 1082px wide,
+ * the Mobile frame 510px. --u is one Figma pixel scaled to the viewport, so
+ * calc(15 * var(--u)) means "15px in the Figma".
+ * Look & feel (paper, title, fonts) follows the resume PSD.
+ */
+
+:root {
+	--paper: #f9f6ee;
+	--ink: #000;
+	--frame: rgba(255, 255, 255, 0.6);
+
+	--serif: "Libre Baskerville", Georgia, serif;
+	--sans: "Poppins", system-ui, sans-serif;
+	--ticker-sans: "Inter", system-ui, sans-serif;
+
+	/* ~12% smaller than the Figma's 1:1 scale */
+	--u: clamp(0.8px, calc(100vw / 1230), 2px);
+
+	/* Cursor position, -1…1, eased; set by script.js (stays 0 without JS) */
+	--mx: 0;
+	--my: 0;
 }
 
-/* BACKGROUND */
-
-#background {
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 300%;
-	overflow: hidden;
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
 }
 
-#background-image {
-	position: absolute;
-	top: -8%;
-	left: 50%;
-	transform: translate(-50%, 0);
-	width: 100%;
-	opacity: 0.2;
-	z-index: -2;
+html,
+body {
+	margin: 0;
+	padding: 0;
 }
 
-#border {
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: calc(100% - 30px);
-	height: 100%;
-	border: 15px solid rgba(255, 255, 255, 0.66);
-	z-index: -1;
+body {
+	background-color: var(--paper);
+	background-image:
+		/* very faint blue/green wash, a muted nod to the Figma gradients */
+		radial-gradient(ellipse 55% 60% at 100% 0%, rgba(120, 165, 200, 0.13), transparent 70%),
+		radial-gradient(ellipse 40% 50% at 100% 70%, rgba(150, 200, 150, 0.08), transparent 70%),
+		url("../media/home/paper.jpg");
+	background-size: auto, auto, cover;
+	background-position: center;
+	color: var(--ink);
+	font-family: var(--sans);
+	line-height: normal;
+	-webkit-font-smoothing: antialiased;
 }
 
-#blur-right {
-	position: absolute;
-	top: -10vh;
-	right: 0;
-	width: 60%;
-	z-index: -1;
+a {
+	color: inherit;
 }
 
-#blur-left {
-	position: absolute;
-	top: -20vh;
-	left: 0;
-	width: 80%;
-	z-index: -1;
-}
-
-#blur-bottom {
-	position: absolute;
-	bottom: 0;
-	left: 50%;
-	transform: translateX(-50%);
-	width: 130%;
-	/* height: 230vh; */
-	z-index: -1;
-	overflow: hidden;
-}
-
-
-/* HEADER */
-
-#header {
-	position: absolute;
-	top: 47%;
-	left: 50%;
-	transform: translate(-50%, -50%);
+/* White paper border, as in the resume */
+body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	border: calc(13 * var(--u)) solid var(--frame);
 	pointer-events: none;
+	z-index: 10;
 }
 
-#title {
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
-	width: 40vw;
-	min-width: 200px;
+
+/* LANDING (desktop: positioned like the 1082 × 677 Figma frame) */
+
+.landing {
+	position: relative;
+	min-height: 100vh;
+	min-height: max(100svh, calc(560 * var(--u)));
+	overflow: hidden;
 }
 
-#subtitle {
+
+/* TICKER */
+
+.ticker {
 	position: absolute;
-	top: calc(50% + 30px);
-	left: 13%;
-	font-family: "Libre Baskerville", serif;
-	font-weight: 400;
+	top: calc(36 * var(--u));
+	left: 0;
+	right: 0;
+	z-index: 11; /* runs over the paper border, as in the Figma */
+	overflow: hidden;
+	background: #fff;
+	border-top: calc(2 * var(--u)) solid var(--ink);
+	border-bottom: calc(2 * var(--u)) solid var(--ink);
+	padding: calc(3 * var(--u)) 0;
+	white-space: nowrap;
+	font-family: var(--ticker-sans);
+	font-size: calc(15 * var(--u));
+	transform: translateY(calc(var(--my) * 2.5 * var(--u)));
+}
+
+.ticker-track {
+	display: flex;
+	width: max-content;
+}
+
+/* Animate only once script.js has filled the track (see script.js) */
+.ticker.is-ready .ticker-track {
+	animation: ticker 40s linear infinite;
+}
+
+.ticker:hover .ticker-track {
+	animation-play-state: paused;
+}
+
+.ticker-group {
+	display: flex;
+	align-items: center;
+	gap: calc(27 * var(--u));
+	padding-right: calc(27 * var(--u));
+	flex-shrink: 0;
+}
+
+.ticker a {
+	text-decoration: none;
+}
+
+.ticker a:hover {
+	text-decoration: underline;
+	text-underline-offset: calc(3 * var(--u));
+}
+
+.ticker .hashtag {
+	font-family: var(--serif);
 	font-style: italic;
-	/* font-size: 1.6vw; */
-	font-size: larger;
 }
 
-#line {
+.ticker svg {
+	flex-shrink: 0;
+	fill: var(--ink);
+}
+
+.ticker .star {
+	width: calc(22 * var(--u));
+	height: calc(22 * var(--u));
+}
+
+.ticker .search {
+	width: calc(19 * var(--u));
+	height: calc(19 * var(--u));
+}
+
+@keyframes ticker {
+	from { transform: translateX(0); }
+	to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ticker.is-ready .ticker-track {
+		animation: none;
+	}
+}
+
+
+/* HERO */
+
+.hero {
 	position: absolute;
-	top: 63.5%;
-	left: 37%;
-	width: 70%;
+	top: 41.5%;
+	left: 50%;
+	width: calc(502 * var(--u));
+
+	/* Floaty 3D tilt toward the cursor */
+	--hero-x: -50%;
+	transform:
+		translateX(var(--hero-x))
+		translate3d(calc(var(--mx) * 8 * var(--u)), calc(var(--my) * 6 * var(--u)), 0)
+		perspective(calc(1400 * var(--u)))
+		rotateX(calc(var(--my) * -3deg))
+		rotateY(calc(var(--mx) * 4deg));
+	transform-style: preserve-3d;
+	will-change: transform;
 }
 
-@media only screen and (max-width: 767px) and (orientation: portrait) {
+/* Layers at different depths, so they slide against each other as it tilts */
+.header {
+	transform-style: preserve-3d;
+}
 
-	/* BACKGROUND */
+.title {
+	margin: 0;
+	width: calc(437 * var(--u));
+	line-height: 0;
+	transform: translateZ(calc(36 * var(--u)));
+}
 
-	#blur-right {
-		top: -5vh;
-		width: 100%;
+.title img {
+	width: 100%;
+	height: auto;
+}
+
+.tagline {
+	display: flex;
+	align-items: center;
+	gap: calc(7 * var(--u));
+	margin: calc(10 * var(--u)) 0 0;
+	padding-left: calc(15 * var(--u));
+	font-family: var(--serif);
+	font-style: italic;
+	font-size: calc(20 * var(--u));
+	white-space: nowrap;
+	transform: translateZ(calc(20 * var(--u)));
+}
+
+.brush {
+	flex: 1;
+	min-width: 0;
+	height: calc(11 * var(--u));
+	object-fit: fill;
+	transform: translateY(calc(2 * var(--u)));
+}
+
+.links {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: calc(24 * var(--u));
+	margin-top: calc(79 * var(--u));
+	transform: translateZ(calc(6 * var(--u)));
+}
+
+.links a {
+	display: inline-flex;
+	align-items: center;
+	gap: calc(2 * var(--u));
+	font-size: calc(15 * var(--u));
+	text-decoration: none;
+}
+
+.links a span {
+	text-decoration: underline;
+	text-decoration-thickness: max(1px, calc(1 * var(--u)));
+	text-underline-offset: calc(4 * var(--u));
+}
+
+.links svg {
+	width: calc(24 * var(--u));
+	height: calc(24 * var(--u));
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: transform 0.2s ease;
+}
+
+.links a:hover svg,
+.links a:focus-visible svg {
+	transform: translate(calc(2 * var(--u)), calc(-2 * var(--u)));
+}
+
+.links a:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: calc(5 * var(--u));
+	border-radius: 2px;
+}
+
+
+/* CONTACT */
+
+.contact {
+	position: absolute;
+	right: calc(44 * var(--u));
+	bottom: calc(38 * var(--u));
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	row-gap: calc(9 * var(--u));
+	font-size: calc(15 * var(--u));
+	transform: translate(calc(var(--mx) * 4 * var(--u)), calc(var(--my) * 3 * var(--u)));
+}
+
+.contact li {
+	display: grid;
+	grid-template-columns: calc(21 * var(--u)) auto;
+	align-items: center;
+	column-gap: calc(21 * var(--u));
+}
+
+.contact img {
+	justify-self: center;
+	height: auto;
+}
+
+/* Icon sizes from the Figma */
+.contact .icon-phone { width: calc(19 * var(--u)); }
+.contact .icon-mail { width: calc(21 * var(--u)); }
+.contact .icon-location { width: calc(18 * var(--u)); }
+.contact .icon-linkedin { width: calc(21 * var(--u)); }
+
+.contact a {
+	text-decoration: none;
+}
+
+.contact a:hover {
+	text-decoration: underline;
+	text-underline-offset: calc(3 * var(--u));
+}
+
+
+/* FOOTNOTE */
+
+.footnote {
+	position: absolute;
+	left: calc(34 * var(--u));
+	bottom: calc(30 * var(--u));
+	margin: 0;
+	font-family: var(--serif);
+	font-size: calc(15 * var(--u));
+	transform: translate(calc(var(--mx) * 4 * var(--u)), calc(var(--my) * 3 * var(--u)));
+}
+
+
+/* MOBILE (follows the 510px-wide Figma frame) */
+
+@media (max-width: 899px) {
+	:root {
+		--u: clamp(0.65px, calc(100vw / 570), 1.15px);
 	}
 
-	#blur-left {
-		top: 20vh;
-		width: 100%;
+	body::after {
+		border-width: 8px;
 	}
 
+	.landing {
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
+		min-height: 100svh;
+		padding: calc(44 * var(--u)) calc(46 * var(--u)) calc(30 * var(--u));
+	}
 
-	/* HEADER */
+	.ticker {
+		display: none;
+	}
 
-	#title {
-		width: 70vw;
+	.contact {
+		position: static;
+		order: -1;
+		row-gap: calc(10 * var(--u));
+		font-size: max(12.5px, calc(15 * var(--u)));
+	}
+
+	.hero {
+		position: static;
+		--hero-x: 0;
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		width: auto;
+		padding: calc(48 * var(--u)) 0;
+	}
+
+	.header {
+		width: calc(449 * var(--u));
+	}
+
+	.title {
+		width: calc(419 * var(--u));
+	}
+
+	.tagline {
+		padding-left: calc(12 * var(--u));
+	}
+
+	.links {
+		gap: calc(20 * var(--u));
+		margin-top: calc(100 * var(--u));
+	}
+
+	.links a {
+		font-size: max(15px, calc(20 * var(--u)));
+	}
+
+	.links svg {
+		width: max(20px, calc(26 * var(--u)));
+		height: max(20px, calc(26 * var(--u)));
+	}
+
+	.footnote {
+		position: static;
+		font-size: max(12.5px, calc(15 * var(--u)));
 	}
 }
-    
