@@ -78,3 +78,40 @@
 	}
 	requestAnimationFrame(frame);
 })();
+
+
+// Resume menu: the button opens a small box above it with the two resume
+// versions. Closes on a second click, a click elsewhere, Escape, or after
+// picking one.
+
+(function () {
+	const menu = document.querySelector(".resume-menu");
+	if (!menu) return;
+
+	const toggle = menu.querySelector(".resume-toggle");
+	const options = menu.querySelector(".resume-options");
+
+	function setOpen(open) {
+		menu.classList.toggle("is-open", open);
+		toggle.setAttribute("aria-expanded", String(open));
+	}
+
+	toggle.addEventListener("click", () => {
+		setOpen(!menu.classList.contains("is-open"));
+	});
+
+	options.addEventListener("click", (e) => {
+		if (e.target.closest("a")) setOpen(false);
+	});
+
+	document.addEventListener("click", (e) => {
+		if (!menu.contains(e.target)) setOpen(false);
+	});
+
+	document.addEventListener("keydown", (e) => {
+		if (e.key === "Escape" && menu.classList.contains("is-open")) {
+			setOpen(false);
+			toggle.focus();
+		}
+	});
+})();

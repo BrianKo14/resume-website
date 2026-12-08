@@ -228,15 +228,25 @@ body::after {
 	transform: translateZ(calc(6 * var(--u)));
 }
 
-.links a {
+.resume-menu {
+	position: relative;
+}
+
+.resume-toggle {
 	display: inline-flex;
 	align-items: center;
 	gap: calc(2 * var(--u));
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-family: inherit;
 	font-size: calc(15 * var(--u));
-	text-decoration: none;
+	cursor: pointer;
 }
 
-.links a span {
+.resume-toggle span {
 	text-decoration: underline;
 	text-decoration-thickness: max(1px, calc(1 * var(--u)));
 	text-underline-offset: calc(4 * var(--u));
@@ -253,15 +263,84 @@ body::after {
 	transition: transform 0.2s ease;
 }
 
-.links a:hover svg,
-.links a:focus-visible svg {
+.resume-toggle:hover svg,
+.resume-toggle:focus-visible svg,
+.resume-toggle[aria-expanded="true"] svg {
 	transform: translate(calc(2 * var(--u)), calc(-2 * var(--u)));
 }
 
-.links a:focus-visible {
+.resume-toggle:focus-visible {
 	outline: 2px solid var(--ink);
 	outline-offset: calc(5 * var(--u));
 	border-radius: 2px;
+}
+
+/* Little box that pops up above the button with the two resume versions */
+.resume-options {
+	position: absolute;
+	bottom: calc(100% + 14 * var(--u));
+	left: 50%;
+	display: flex;
+	background: #fff;
+	border: calc(1.5 * var(--u)) solid var(--ink);
+	border-radius: calc(4 * var(--u));
+	box-shadow: 0 calc(4 * var(--u)) calc(14 * var(--u)) rgba(0, 0, 0, 0.12);
+	font-size: calc(14 * var(--u));
+	white-space: nowrap;
+
+	opacity: 0;
+	visibility: hidden;
+	transform: translate(-50%, calc(6 * var(--u)));
+	transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+}
+
+.resume-menu.is-open .resume-options {
+	opacity: 1;
+	visibility: visible;
+	transform: translate(-50%, 0);
+	transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+/* Pointer toward the button */
+.resume-options::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	width: calc(10 * var(--u));
+	height: calc(10 * var(--u));
+	background: #fff;
+	border-right: inherit;
+	border-bottom: inherit;
+	transform: translate(-50%, -50%) rotate(45deg);
+	margin-top: calc(0.75 * var(--u));
+}
+
+.resume-options a {
+	padding: calc(8 * var(--u)) calc(16 * var(--u));
+	text-decoration: none;
+	position: relative;
+	z-index: 1;
+}
+
+.resume-options a + a {
+	border-left: calc(1 * var(--u)) solid rgba(0, 0, 0, 0.25);
+}
+
+.resume-options a:first-child {
+	border-radius: calc(3 * var(--u)) 0 0 calc(3 * var(--u));
+}
+
+.resume-options a:last-child {
+	border-radius: 0 calc(3 * var(--u)) calc(3 * var(--u)) 0;
+}
+
+.resume-options a:hover,
+.resume-options a:focus-visible {
+	background: var(--paper);
+	text-decoration: underline;
+	text-underline-offset: calc(3 * var(--u));
+	outline: none;
 }
 
 
@@ -380,8 +459,12 @@ body::after {
 		margin-top: calc(100 * var(--u));
 	}
 
-	.links a {
+	.resume-toggle {
 		font-size: max(15px, calc(20 * var(--u)));
+	}
+
+	.resume-options {
+		font-size: max(14px, calc(18 * var(--u)));
 	}
 
 	.links svg {

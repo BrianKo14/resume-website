@@ -47,14 +47,16 @@
 			</header>
 
 			<nav class="links">
-				<a href="resume.pdf" target="_blank" rel="noopener">
-					<span>View my resume</span>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-				</a>
-				<a href="resume_textual.pdf" target="_blank" rel="noopener">
-					<span>View my “boring” resume</span>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-				</a>
+				<div class="resume-menu">
+					<button class="resume-toggle" type="button" aria-expanded="false" aria-controls="resume-options">
+						<span>View my resume</span>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+					</button>
+					<div class="resume-options" id="resume-options">
+						<a href="resume.pdf" target="_blank" rel="noopener">Colorful</a>
+						<a href="resume_textual.pdf" target="_blank" rel="noopener">Textual</a>
+					</div>
+				</div>
 			</nav>
 		</main>
 
