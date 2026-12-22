@@ -134,6 +134,11 @@ body {
 	height: 300px;
 }
 
+/* The width/height attributes only reserve the aspect ratio while the media loads */
+.slider img:not(.play-button), .slider video {
+	width: auto;
+}
+
 .play-button {
 	position: absolute;
 	top: 50%;
