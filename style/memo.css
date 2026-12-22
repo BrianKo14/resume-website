@@ -344,8 +344,16 @@
 	}
 }
 
-/* No room beside the text: the contact list goes above the title, as on phones */
+/* No room beside the text: the contact list stays beside the title and scrolls away */
 @media (max-width: 1249px) {
+	.memo-contact {
+		position: absolute;
+		font-size: max(13px, calc(13 * var(--u)));
+	}
+}
+
+/* No room beside the title either: the contact list goes above it */
+@media (max-width: 699px) {
 	.memo-page {
 		padding-top: 48px;
 	}
