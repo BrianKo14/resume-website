@@ -27,7 +27,7 @@
 			<button type="submit">Send</button>
 		</form>
 		<p class="feedback-status" role="status" hidden></p>`;
-	memo.parentElement.append(box); // the wrapper drifts with the cursor, so they move together
+	memo.parentElement.append(box);
 
 	const form = box.querySelector("form");
 	const text = form.elements.feedback;
@@ -37,6 +37,7 @@
 
 	let range = null; // the passage being commented on
 	let quote = "";
+	let anchor = null; // where the passage was when the box was placed
 	let closeTimer;
 
 	// The browser drops its own highlight once the box has focus, so draw one
@@ -68,6 +69,17 @@
 		box.style.left = left - origin.left + "px";
 		box.style.top = top - origin.top + "px";
 		box.style.setProperty("--tip-x", Math.max(16, Math.min(centre - left, box.offsetWidth - 16)) + "px");
+		box.style.translate = "none";
+		anchor = { x: rect.left - origin.left, y: rect.top - origin.top };
+	}
+
+	// The passage drifts with its section (see script.js), so move the box along with it
+	function follow() {
+		if (box.hidden || !range) return;
+		const rect = range.getBoundingClientRect();
+		const origin = box.parentElement.getBoundingClientRect();
+		box.style.translate = `${rect.left - origin.left - anchor.x}px ${rect.top - origin.top - anchor.y}px`;
+		requestAnimationFrame(follow);
 	}
 
 	function close() {
@@ -94,8 +106,10 @@
 		button.disabled = false;
 		setStatus();
 		mark(range);
+		const wasHidden = box.hidden;
 		box.hidden = false;
 		place();
+		if (wasHidden) requestAnimationFrame(follow);
 	}
 
 	// Open once the selection is finished: on release with a mouse or keyboard, and

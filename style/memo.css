@@ -33,11 +33,24 @@
 	margin: 0 auto;
 }
 
-/* Drifts with the cursor, less than the title does (--mx, --my: see script.js) */
 .memo-sheet {
-	position: relative;
-	transform: translate(calc(var(--mx) * 3 * var(--u)), calc(var(--my) * 2 * var(--u)));
+	position: relative; /* the feedback box is positioned in it */
+}
+
+/* Each section drifts toward the cursor on its own: script.js gives it its own
+   --mx and --my, and neighbours sit at different depths */
+.memo > * {
+	--depth: 4;
+	transform: translate(calc(var(--mx) * var(--depth) * var(--u)), calc(var(--my) * var(--depth) * var(--u)));
 	will-change: transform;
+}
+
+.memo > :nth-child(3n + 2) {
+	--depth: 7;
+}
+
+.memo > :nth-child(3n) {
+	--depth: 5.5;
 }
 
 
@@ -110,6 +123,11 @@
 
 .memo b {
 	font-weight: 600;
+}
+
+/* The site's italics are in the serif, like the landing page's tagline */
+.memo i {
+	font-family: var(--serif);
 }
 
 .memo ol,

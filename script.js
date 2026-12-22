@@ -47,33 +47,50 @@
 // Floatiness: feed the cursor position (-1…1) into --mx / --my, eased so elements
 // drift after it instead of snapping. The CSS turns these into a small 3D tilt and
 // parallax. A faint idle sway keeps it alive when the cursor is still (or absent,
-// e.g. on phones).
+// e.g. on phones). Each section of the memo gets its own pair, measured from its own
+// centre and with its own lag, so they move separately.
 
 (function () {
 	if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-	const root = document.documentElement.style;
 	const EASE = 0.05; // lower = floatier
 	const SWAY = 0.12; // idle sway amplitude
 
-	let targetX = 0, targetY = 0, x = 0, y = 0;
+	const root = { el: document.documentElement, x: 0, y: 0, ease: EASE, phase: 0 };
+	const sections = Array.from(document.querySelectorAll(".memo > *"), (el, i) => (
+		{ el, x: 0, y: 0, ease: EASE * [1, 0.6, 1.4][i % 3], phase: (i + 1) * 1.7 }
+	));
+
+	let cursor = null; // null while it's outside the window
 
 	window.addEventListener("pointermove", (e) => {
-		if (e.pointerType !== "mouse") return;
-		targetX = (e.clientX / window.innerWidth) * 2 - 1;
-		targetY = (e.clientY / window.innerHeight) * 2 - 1;
+		if (e.pointerType === "mouse") cursor = { x: e.clientX, y: e.clientY };
 	});
 
 	// Cursor left the window: settle back to the centre
 	document.addEventListener("mouseout", (e) => {
-		if (!e.relatedTarget) targetX = targetY = 0;
+		if (!e.relatedTarget) cursor = null;
 	});
 
+	const clamp = (n) => Math.max(-1, Math.min(1, n));
+
+	function drift(item, centreY, t) {
+		const targetX = cursor ? (cursor.x / window.innerWidth) * 2 - 1 : 0;
+		const targetY = cursor ? clamp(((cursor.y - centreY) / window.innerHeight) * 2) : 0;
+		item.x += (targetX - item.x) * item.ease;
+		item.y += (targetY - item.y) * item.ease;
+		item.el.style.setProperty("--mx", (item.x + SWAY * Math.sin(t / 2300 + item.phase)).toFixed(4));
+		item.el.style.setProperty("--my", (item.y + SWAY * Math.cos(t / 2900 + item.phase)).toFixed(4));
+	}
+
 	function frame(t) {
-		x += (targetX - x) * EASE;
-		y += (targetY - y) * EASE;
-		root.setProperty("--mx", (x + SWAY * Math.sin(t / 2300)).toFixed(4));
-		root.setProperty("--my", (y + SWAY * Math.cos(t / 2900)).toFixed(4));
+		// Measure everything before changing any styles, so the layout is computed once
+		const centres = sections.map(({ el }) => {
+			const rect = el.getBoundingClientRect();
+			return rect.top + rect.height / 2;
+		});
+		drift(root, window.innerHeight / 2, t);
+		sections.forEach((section, i) => drift(section, centres[i], t));
 		requestAnimationFrame(frame);
 	}
 	requestAnimationFrame(frame);
