@@ -117,6 +117,39 @@
 	line-height: 1.35;
 }
 
+/* Leaves some paper above the heading when a link leads straight to a section */
+.memo h2[id] {
+	scroll-margin-top: 1.2em;
+}
+
+/* "#" beside a heading, linking to its section. Drawn here rather than typed in the
+   page, so it stays out of selected text */
+.memo .section-link {
+	opacity: 0;
+	text-decoration: none;
+	transition: opacity 0.15s;
+}
+
+.section-link::before {
+	content: "#";
+}
+
+.memo h2:hover .section-link,
+.memo .section-link:focus-visible {
+	opacity: 0.45;
+}
+
+.memo h2 .section-link:hover {
+	opacity: 1;
+}
+
+/* No hover on touch screens, so it's always faintly there */
+@media (hover: none) {
+	.memo .section-link {
+		opacity: 0.3;
+	}
+}
+
 .memo p {
 	margin: 0 0 1em;
 }
